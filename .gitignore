@@ -1,0 +1,13 @@
+# The launcher builds the application on demand and can cache alternate builds.
+/ShotBrowser.exe
+/build/
+
+# Local test fixtures and editor state
+/.qa-*/
+/.viewer-*/
+/.vs/
+*.user
+*.suo
+*.pdb
+Thumbs.db
+Desktop.ini

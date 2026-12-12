@@ -1,0 +1,89 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="归档当前游戏" Background="#1B1F21" Foreground="#EBEFEC"
+        Width="528" MinWidth="380" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" FontSize="13"
+        FontFamily="Segoe UI, Microsoft YaHei UI" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Secondary" Color="#ADB7B2"/>
+    <Style TargetType="Button">
+      <Setter Property="MinHeight" Value="32"/><Setter Property="MinWidth" Value="76"/>
+      <Setter Property="Padding" Value="12,5"/><Setter Property="Foreground" Value="#E2E8E4"/>
+      <Setter Property="Background" Value="#2B3032"/><Setter Property="BorderBrush" Value="#46504D"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" CornerRadius="5" BorderThickness="1" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#A5DFC4"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#F0FFF7"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value="0.72"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value="0.40"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+      <StackPanel Margin="24,17,24,18">
+        <TextBlock x:Name="Heading" FontSize="22" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Context" Foreground="{StaticResource Secondary}" Margin="0,4,0,0"
+                   TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        <StackPanel x:Name="PlatformOptions" Visibility="Collapsed" Margin="0,14,0,0">
+          <TextBlock Text="归档平台" FontWeight="SemiBold" Margin="0,0,0,7"/>
+          <WrapPanel>
+            <RadioButton x:Name="SteamOption" Content="Steam" IsChecked="True" GroupName="ArchivePlatform"
+                         Foreground="#E2E9E5" Padding="4,0" VerticalContentAlignment="Center"/>
+            <RadioButton x:Name="DeckOption" Content="Steam Deck" GroupName="ArchivePlatform" Margin="18,0,0,0"
+                         Foreground="#E2E9E5" Padding="4,0" VerticalContentAlignment="Center"/>
+          </WrapPanel>
+        </StackPanel>
+        <StackPanel x:Name="NameFields">
+          <Label Content="目录名称" Target="{Binding ElementName=DirectoryName}" Foreground="#EBEFEC"
+                 FontWeight="SemiBold" Padding="0" Margin="0,15,0,6"/>
+          <TextBox x:Name="DirectoryName" Padding="8,5" MinHeight="32" Background="#15191A" Foreground="#EDF2EE"
+                   CaretBrush="#C1EAD5" SelectionBrush="#547D69" BorderBrush="#626E66" VerticalContentAlignment="Center"/>
+        </StackPanel>
+        <StackPanel x:Name="MissingDetails" Visibility="Collapsed" Margin="0,14,0,0">
+          <TextBlock Text="下列图片未能归档。可以取消并补回文件，或跳过这些记录，继续归档其余图片。"
+                     TextWrapping="Wrap" Foreground="#D1C4AE" LineHeight="20"/>
+          <TextBox x:Name="MissingPaths" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="240" Margin="0,9,0,0"
+                   Padding="8,6" AutomationProperties.Name="缺失图片在归档目录中的相对路径" Background="#15191A" Foreground="#EDF2EE"
+                   SelectionBrush="#547D69" BorderBrush="#626E66" VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+        <StackPanel x:Name="ArchiveDetails">
+          <TextBlock Text="目标位置" FontSize="12" Foreground="{StaticResource Secondary}" Margin="0,12,0,3"/>
+          <TextBox x:Name="Destination" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="65"
+                   AutomationProperties.Name="目标位置" BorderThickness="0" Background="Transparent" Foreground="#D5E1DA"
+                   Padding="0" VerticalScrollBarVisibility="Auto" SelectionBrush="#547D69"/>
+          <Border Margin="0,13,0,0" Background="#22292A" CornerRadius="5" Padding="12,10"
+                  BorderThickness="1" BorderBrush="#39423E">
+            <StackPanel>
+              <TextBlock Text="将移动的内容" FontWeight="SemiBold" Margin="0,0,0,4"/>
+              <TextBlock x:Name="Scope" TextWrapping="Wrap" Foreground="#D4DDD7" LineHeight="20"/>
+              <TextBlock x:Name="Consequence" TextWrapping="Wrap" Foreground="#D1C4AE" LineHeight="20" Margin="0,5,0,0"/>
+            </StackPanel>
+          </Border>
+          <CheckBox x:Name="External" IsChecked="False" Foreground="#DFE8E2" Margin="1,11,0,1" Padding="3,0"
+                    VerticalContentAlignment="Center" Content="同时移动已匹配的外部高清副本"/>
+          <TextBlock x:Name="ExternalHint" TextWrapping="Wrap" Margin="20,3,0,0" Foreground="{StaticResource Secondary}" FontSize="12"/>
+        </StackPanel>
+        <TextBlock x:Name="Error" Foreground="#F2B9A4" Visibility="Collapsed" Margin="0,8,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" Background="#1E2324" BorderThickness="0,1,0,0" BorderBrush="#333A37" Padding="24,12">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="取消" IsCancel="True"/>
+        <Button x:Name="Confirm" Margin="8,0,0,0" Foreground="#16261F" Background="#A5DFC4"
+                BorderBrush="#B9E8CF" FontWeight="SemiBold"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
